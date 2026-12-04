@@ -95,7 +95,7 @@ execute:
   freeze: false
 format:
   html:
-    toc-expand: 1
+    toc-expand: 2
     grid:
       sidebar-width: 406px
 website:

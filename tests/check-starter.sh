@@ -122,7 +122,8 @@ grep -qF 'svg[class^=plot-]{color:inherit !important}' "$css" || fail "Observabl
 grep -qF 'svg[class^=plot-] g[pointer-events=none] path{fill:var(--wfrc-bg) !important}' "$css" || fail "Observable Plot tooltips are no longer painted in the page colour (Plot's white box is unreadable in dark mode)"
 for fn in wfrcTip tipFormat wfrcPointerTip wfrcStackTip; do grep -Eq "export (const|function) $fn\b" _extensions/WFRCAnalytics/wfrc-brand/assets/charts/wfrc-charts.js || fail "wfrc-charts.js no longer exports $fn"; done
 grep -q 'id="quarto-back-to-top"' _site/index.html || fail "the Back to top link is not on by default"
-ok "theme applied, footer links go to the org pages, Back to top is on"
+grep -q 'data-toc-expanded="1"' _site/index.html || fail "the contents do not show one level by default (toc-expand: 1)"
+ok "theme applied, footer links go to the org pages, Back to top is on, contents show one level"
 
 # 3a. The GitHub menu points at this site's own repository, found from the git remote.
 grep -q 'href="https://github.com/WFRCAnalytics/my-site"' _site/index.html || fail "GitHub menu: Source Code does not point at the repository"
@@ -143,13 +144,14 @@ website:
 format:
   html:
     page-layout: article
-    toc-expand: 1
+    toc-expand: 2
 execute:
   freeze: false
 EOF
 env -u GITHUB_REPOSITORY quarto render index.qmd > render3.log 2>&1 || { cat render3.log; fail "render with _site.yml failed"; }
 if grep -q 'id="quarto-back-to-top"' _site/index.html; then fail "_site.yml did not turn off back-to-top-navigation"; fi
 grep -q "page-layout-article" _site/index.html || fail "_site.yml did not override page-layout"
+grep -q 'data-toc-expanded="2"' _site/index.html || fail "_site.yml did not override toc-expand"
 quarto inspect index.qmd | python -c "import sys,json; d=json.load(sys.stdin); sys.exit(0 if d['formats']['html'].get('execute',{}).get('freeze') is False else 1)"   || fail "_site.yml did not override execute.freeze"
 mv _site.yml.orig _site.yml
 ok "a site's own _site.yml overrides the shared defaults (page-layout, toc-expand, freeze, back-to-top)"

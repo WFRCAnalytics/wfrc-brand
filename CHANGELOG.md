@@ -2,6 +2,11 @@
 
 All notable changes to the wfrc-brand extension. Bump `version` in `_extensions/wfrc-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.0.13** — The table of contents shows one level, and the section you are reading opens as you scroll.
+- **`toc-expand: 1`** in `wfrc-shared.yml` and `_extension.yml` (was 2). This is Quarto's own default. On long pages with many `###` headings, two always-open levels made the sticky contents taller than the screen. Each page's contents change in look only; headings, anchors and numbering are unchanged.
+- **Keeping two levels.** A site that prefers the old behaviour sets `toc-expand: 2` under `format: html` in its `_site.yml`; a page can set it in its own front matter. A site whose `_site.yml` sets `toc-expand: 1` can drop that line.
+- **Docs and tests.** The `_site.yml`, customize and migration examples now override with `toc-expand: 2`. `tests/check-starter.sh` checks the default (`data-toc-expanded="1"`) and that a `_site.yml` override takes effect; before, the override test named `toc-expand` but did not check it.
+
 **1.0.12** — Breadcrumbs are readable on the title banner, and hover the same everywhere.
 - **Banner breadcrumbs.** On a page with `title-block-banner: true` the breadcrumbs were drawn in the body-text grey on the navy banner, which is nearly unreadable in light mode. They are now white on the banner (the separators too), and ice blue on hover. Pages without a banner are unchanged.
 - **Hover.** A breadcrumb link now underlines on hover as well as changing colour, on the page background (grey to navy) and on the banner (white to ice blue) alike. Ice blue is too close to white to notice by colour alone.

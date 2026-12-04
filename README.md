@@ -201,7 +201,7 @@ website:
   back-to-top-navigation: true
 ```
 
-Layout defaults (`page-layout: full`, a table of contents, `toc-expand: 2`, a 350px sidebar), `execute.freeze: auto` and the "Back to top" link (`website.back-to-top-navigation: true`) are org defaults in the shared file. `website.page-navigation` is not set (Quarto's default is off), so it can go straight in `_quarto.yml`. Smooth scrolling for in-page links is plain CSS in the theme (it respects the visitor's reduced-motion setting); do not turn on Quarto's `smooth-scroll` option, which loads a script that errors on pages with RequireJS (Plotly figures, notebook widgets). Do not use `format: wfrc-brand-html` in a website that loads the shared file: Quarto would render every page twice.
+Layout defaults (`page-layout: full`, a table of contents, `toc-expand: 1`, a 350px sidebar), `execute.freeze: auto` and the "Back to top" link (`website.back-to-top-navigation: true`) are org defaults in the shared file. `website.page-navigation` is not set (Quarto's default is off), so it can go straight in `_quarto.yml`. Smooth scrolling for in-page links is plain CSS in the theme (it respects the visitor's reduced-motion setting); do not turn on Quarto's `smooth-scroll` option, which loads a script that errors on pages with RequireJS (Plotly figures, notebook widgets). Do not use `format: wfrc-brand-html` in a website that loads the shared file: Quarto would render every page twice.
 
 ---
 
@@ -397,10 +397,10 @@ Run the checks with `pytest tests` (needs `pyyaml`, `matplotlib`, and optionally
 **Updating many sites after a release.** Every site keeps its own copy of the extension, so a release has to be reinstalled in each one. `scripts/update-sites.py` does that for all of them in one pass:
 
 ```bash
-python scripts/update-sites.py --tag v1.0.12                  # every site found under D:/GitHub
-python scripts/update-sites.py --tag v1.0.12 --dry-run        # show what would happen, change nothing
-python scripts/update-sites.py --tag v1.0.12 SITE1 SITE2      # only these sites
-python scripts/update-sites.py --tag v1.0.12 --no-render SITE # a site whose data is not on this machine
+python scripts/update-sites.py --tag v1.0.13                  # every site found under D:/GitHub
+python scripts/update-sites.py --tag v1.0.13 --dry-run        # show what would happen, change nothing
+python scripts/update-sites.py --tag v1.0.13 SITE1 SITE2      # only these sites
+python scripts/update-sites.py --tag v1.0.13 --no-render SITE # a site whose data is not on this machine
 ```
 
 For each site already on the 1.0 layout it creates a `wfrc-brand-<version>` branch (or stays on the current one), reinstalls the extension at the tag and commits it, runs `quarto render` and commits the rebuilt `docs/` and `_freeze/` separately. It skips a site with uncommitted changes, never pushes and never opens a pull request, so each site's change is reviewed and pushed by hand. A site with an older extension needs the full migration instead (`_migration/`).

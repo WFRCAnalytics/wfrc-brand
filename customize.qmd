@@ -61,7 +61,7 @@ format:
   html:
     page-layout: article     # a narrower, centered page (the default is full)
     toc: false               # no table of contents
-    toc-expand: 1            # in the contents, open only the current section (the default is 2)
+    toc-expand: 2            # in the contents, always show two levels (the default is 1: the current section opens as you scroll)
     grid:
       sidebar-width: 406px   # a different sidebar width (the default is 350px)
 ```
