@@ -394,6 +394,8 @@ The extension keeps `axe: true` on. In a pass over the preview pages and real si
 
 Run the checks with `pytest tests` (needs `pyyaml`, `matplotlib`, and optionally `plotly`, `brand-yml` and `shiny[theme]`) and `Rscript tests/test-charts.R`; CI also renders the starter. Preview the documentation site with `quarto preview --profile docs`. GitHub Actions builds it with `quarto render --profile docs` and publishes it to GitHub Pages on every push to `main` (`docs/` is build output and is not committed); a pull request builds it without deploying. Check each page in light and dark, and at phone width. Without `--profile docs`, Quarto renders the starter.
 
+**Making a release.** Bump `version` in `_extension.yml`, add the entry to `CHANGELOG.md` and commit, then push a tag that matches: `git tag v1.0.14 && git push origin v1.0.14`. The tag is what sites install from. Pushing it also runs `.github/workflows/release.yml`, which publishes the GitHub Release (title `wfrc-brand 1.0.14`, notes taken from the CHANGELOG entry by `scripts/release-notes.py`). It fails without publishing if the tag and `_extension.yml` disagree or the CHANGELOG has no entry for that version.
+
 **Updating many sites after a release.** Every site keeps its own copy of the extension, so a release has to be reinstalled in each one. `scripts/update-sites.py` does that for all of them in one pass:
 
 ```bash

@@ -1,0 +1,33 @@
+# Pushing a version tag (git tag v1.0.14 && git push origin v1.0.14) publishes its GitHub Release,
+# titled "wfrc-brand 1.0.14", with that version's CHANGELOG.md entry as the notes. Fails, publishing
+# nothing, if the tag does not match the version in _extension.yml or CHANGELOG.md has no entry for it.
+# Re-running for a tag that already has a Release changes nothing.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tag matches the extension version
+        run: |
+          want="v$(sed -n 's/^version: *//p' _extensions/WFRCAnalytics/wfrc-brand/_extension.yml | tr -d '\r')"
+          [ "$GITHUB_REF_NAME" = "$want" ] || { echo "::error::tag $GITHUB_REF_NAME but _extension.yml says $want"; exit 1; }
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"; exit 0
+          fi
+          python scripts/release-notes.py "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "wfrc-brand ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
