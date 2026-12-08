@@ -2,6 +2,9 @@
 
 All notable changes to the wfrc-brand extension. Bump `version` in `_extensions/wfrc-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.0.14** — The footer ridge keeps its shape on narrow screens.
+- **Ridge height follows the width.** The footer skyline mask was stretched to the full width at a fixed 120px height, so below about 1200px wide the peaks turned steeper (about 3x at 390px). The `::before` height is now `min(120px, 10vw)`, which keeps the 10:1 shape of the artwork; at desktop widths nothing changes. Fixes #13.
+
 **1.0.13** — The table of contents shows one level, and the section you are reading opens as you scroll.
 - **`toc-expand: 1`** in `wfrc-shared.yml` and `_extension.yml` (was 2). This is Quarto's own default. On long pages with many `###` headings, two always-open levels made the sticky contents taller than the screen. Each page's contents change in look only; headings, anchors and numbering are unchanged.
 - **Keeping two levels.** A site that prefers the old behaviour sets `toc-expand: 2` under `format: html` in its `_site.yml`; a page can set it in its own front matter. A site whose `_site.yml` sets `toc-expand: 1` can drop that line.
