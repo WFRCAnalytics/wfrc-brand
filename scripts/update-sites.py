@@ -10,7 +10,7 @@ For each site (a folder with _extensions/WFRCAnalytics/wfrc-brand) it
   2. stays on the current branch, or creates wfrc-brand-<tag> when on main or master,
   3. deletes the old extension folder and runs `quarto add WFRCAnalytics/wfrc-brand@<tag>`,
   4. commits that,
-  5. runs `quarto render`, then commits the rebuilt output folders (docs/, _freeze/) separately.
+  5. runs `quarto render` (with QUARTO_PYTHON set to the site's .venv when it has one), then commits the rebuilt output folders (docs/, _freeze/) separately.
 It never pushes and never opens a pull request. It only updates sites already on the 1.0 layout: a site
 with an older extension (or none) needs the full migration, see the migration instructions.
 
@@ -18,6 +18,7 @@ The extension's own changes between two releases are in CHANGELOG.md; a patch re
 no configuration, so an update is a reinstall plus a re-render.
 """
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -28,8 +29,20 @@ EXT_REL = Path("_extensions/WFRCAnalytics/wfrc-brand")
 OUTPUT_DIRS = ["docs", "_freeze"]
 
 
+def site_env(cwd):
+    """Environment for a site: Quarto uses the site's uv .venv whenever it has one.
+    Quarto does not pick up an unactivated .venv by itself, so a render fails on the first import."""
+    env = os.environ.copy()
+    for rel in (".venv/Scripts/python.exe", ".venv/bin/python"):
+        py = Path(cwd) / rel
+        if py.exists():
+            env["QUARTO_PYTHON"] = str(py)
+            break
+    return env
+
+
 def run(cmd, cwd, check=True):
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, shell=(sys.platform == "win32" and cmd[0] == "quarto"))
+    r = subprocess.run(cmd, cwd=cwd, env=site_env(cwd), capture_output=True, text=True, shell=(sys.platform == "win32" and cmd[0] == "quarto"))
     if check and r.returncode != 0:
         raise RuntimeError(f"{' '.join(cmd)} failed:\n{(r.stdout + r.stderr).strip()[-1200:]}")
     return r
