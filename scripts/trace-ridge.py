@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-W, H = 1200, 120         # viewBox; the ::before height in the SCSS must match
+W, H = 1200, 120         # viewBox; the SCSS ::before keeps this 10:1 ratio via min(120px, 10vw)
 TOP, BOTTOM_PAD = 1, 8   # tallest peak sits TOP units from the top; deepest valley BOTTOM_PAD above the bottom
 CLOSE = 16               # px radius: white inlets narrower than 2*CLOSE are filled (snow patches)
 SMOOTH = 7               # px sigma of the gaussian that rounds off crags before simplifying
