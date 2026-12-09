@@ -2,6 +2,13 @@
 
 All notable changes to the wfrc-brand extension. Bump `version` in `_extensions/wfrc-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.1.1** — A slimmer, evenly spaced footer with no GitHub icon.
+- **Why.** More feedback on branding alignment, following the 12/9/2026 discussion with the WFRC Communications Manager that led to 1.1.0.
+- **Thinner band.** The footer was about 80px tall for one row of text. Quarto adds `min-height: 3.5em` on `.nav-footer` and `min-height: 3em` on each section on top of the padding; both are now `0` and the padding is `0.5rem`. It is about 40px tall on desktop.
+- **Even spacing.** The text sat closer to the top edge than the bottom because the center section (the icon column) was taller than its text. The row is now `align-items: center`, so the space above and below is equal (8–9px), and the three sections share one vertical centre.
+- **Link rows align by section.** Left links start at the left edge, right links (Contact, Terms of use) end at the right edge, and the center is centred. On narrow screens, where the footer stacks, every row is centred.
+- **No footer GitHub icon.** The `page-footer.center` block in `wfrc-shared.yml` is commented out (not deleted) because the navbar already links to GitHub. This supersedes the 1.1.0 note that the footer shows only the GitHub icon; the footer now has no social links. Uncomment the block to restore it.
+
 **1.1.0** — Branding alignment: square favicon, flat footer, GitHub-only footer links, and an "ANALYTICS |" navbar.
 - **Why.** These changes address feedback from the WFRC Communications Manager on branding alignment, from a discussion on 12/9/2026.
 - **Square favicon.** The tab icon was the 530×302 abbreviated logo, which browsers squeezed into a square. A new `assets/logo/WFRC_favicon_square.png` (256×256, transparent, logo centered) is set as `website.favicon` in `wfrc-shared.yml`. Because the shared file now sets it, a site that sets its own `favicon` in `_quarto.yml` is overridden; move it to `_site.yml`. `customize.qmd` no longer lists `favicon` under keys that are the site's alone.

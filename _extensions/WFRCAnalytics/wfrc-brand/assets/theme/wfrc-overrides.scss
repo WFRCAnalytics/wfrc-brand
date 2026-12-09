@@ -652,7 +652,16 @@ footer.footer {
   //           mask: $wfrc-ridge-mask bottom / 100% 100% no-repeat;
   // }
   // Icons and links always paint above the ridge artwork, at any width.
-  .nav-footer { position: relative; z-index: 1; padding-block: 1.25rem; }
+  // Slim band: Quarto adds min-height 3.5em on top of the padding, which made it about 80px tall.
+  // align-items: center, min-height: 0 (Quarto sets 3em on the center) and a block-level .footer-items keep the text vertically centred: with
+  // Quarto's baseline alignment and inline-flex items, the icon column was taller than its text
+  // and left more space below the text than above it.
+  .nav-footer { position: relative; z-index: 1; padding-block: 0.5rem; min-height: 0; align-items: center; }
+  .nav-footer .footer-items { display: flex; padding-block: 0; }
+  .nav-footer-left .footer-items { justify-content: flex-start; }
+  .nav-footer-center .footer-items { justify-content: center; }
+  .nav-footer-right .footer-items { justify-content: flex-end; }
+  .nav-footer-left, .nav-footer-center, .nav-footer-right { min-height: 0; }
   .nav-footer a, .nav-footer .nav-link { color: $wfrc-footer-link; text-decoration: none; &:hover { color: #fff; text-decoration: underline; } }
   .nav-footer i, .nav-footer-center .bi { color: $wfrc-footer-link !important; &:hover { color: #fff !important; } }
 }
@@ -911,6 +920,8 @@ $wfrc-inner: max(20px, calc((100vw - 1100px) / 2));
     &-right { order: 2 !important; flex-basis: 100%; text-align: center; }
     &-left { order: 3 !important; flex-basis: 100%; text-align: center; }
   }
+  // Stacked rows are centred, so the link lists are too (they are start/end aligned on desktop).
+  footer.footer .nav-footer-left .footer-items, footer.footer .nav-footer-right .footer-items { justify-content: center; }
   .navbar-title { font-size: 0.85rem; }
 
   // The collapsed navbar is ONE row: menu button, logo and title, then the tools. Quarto lets the row

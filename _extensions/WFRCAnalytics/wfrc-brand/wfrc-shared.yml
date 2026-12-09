@@ -92,11 +92,13 @@ website:
   # maintained on wfrcanalytics.github.io, so no site has to carry (or keep in step) its own copy.
   page-footer:
     left: "© {{< year >}} [Wasatch Front Regional Council](https://wfrc.utah.gov/)"
-    center:
-      - icon: github
-        href: https://github.com/WFRCAnalytics/
-        aria-label: GitHub
-        target: _blank
+    # Center footer links hidden (the navbar already links to GitHub). Uncomment to restore;
+    # the other social links below are also commented out.
+    # center:
+    #   - icon: github
+    #     href: https://github.com/WFRCAnalytics/
+    #     aria-label: GitHub
+    #     target: _blank
       # Other social links hidden (kept for easy restore): uncomment to show them again.
       # - icon: facebook
       #   href: https://www.facebook.com/WasatchFrontRegionalCouncil/
