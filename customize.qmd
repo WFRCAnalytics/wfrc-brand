@@ -84,6 +84,8 @@ website:
   open-graph: false
 ```
 
+The tab icon (`website.favicon`) is a square WFRC mark set by the shared file. To use your own, set `favicon` under `website:` in `_site.yml`, not `_quarto.yml`.
+
 ### Accessibility checking
 
 `axe` reports accessibility problems in the browser console. It is on for every WFRC site on purpose, so only turn it off for a good reason:
@@ -98,7 +100,7 @@ format:
 
 `_site.yml` is only for keys that **the shared file sets**. Everything else goes in your own `_quarto.yml`, because nothing is there to override:
 
-- **Yours alone:** `website.title`, `description`, `site-url`, `favicon`, `navbar.left`, `sidebar`, `announcement`, `page-navigation`, and `project.output-dir`, `render`, `resources`.
+- **Yours alone:** `website.title`, `description`, `site-url`, `navbar.left`, `sidebar`, `announcement`, `page-navigation`, and `project.output-dir`, `render`, `resources`.
 - **Not set by the shared file:** `jupyter`, `engine`, `execute.echo`, `warning`, `message`, `format.html.css`, `number-sections`, `code-fold`, `code-tools`, `code-link`, `html-math-method`, `lightbox`, `title-block-banner`.
 
 The keys the shared file **does** set, and so the only ones you ever override in `_site.yml`:

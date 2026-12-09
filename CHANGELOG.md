@@ -2,6 +2,13 @@
 
 All notable changes to the wfrc-brand extension. Bump `version` in `_extensions/wfrc-brand/_extension.yml` and add an entry here on every meaningful change.
 
+**1.1.0** — Branding alignment: square favicon, flat footer, GitHub-only footer links, and an "ANALYTICS |" navbar.
+- **Why.** These changes address feedback from the WFRC Communications Manager on branding alignment, from a discussion on 12/9/2026.
+- **Square favicon.** The tab icon was the 530×302 abbreviated logo, which browsers squeezed into a square. A new `assets/logo/WFRC_favicon_square.png` (256×256, transparent, logo centered) is set as `website.favicon` in `wfrc-shared.yml`. Because the shared file now sets it, a site that sets its own `favicon` in `_quarto.yml` is overridden; move it to `_site.yml`. `customize.qmd` no longer lists `favicon` under keys that are the site's alone.
+- **Footer ridge hidden.** The skyline `::before` block is commented out in `wfrc-overrides.scss` (section 10), not deleted, and the footer's top margin is a fixed `4rem`. The original `margin-top: max(4rem, min(120px, 10vw))` is in a comment next to it; uncomment both to restore.
+- **Footer social links.** The footer shows only the GitHub icon. Facebook, X, Instagram, LinkedIn and YouTube are commented out in `wfrc-shared.yml` under `page-footer.center`. The navbar Follow Us menu is unchanged.
+- **Navbar reads "{logo} ANALYTICS | SITE NAME".** `ANALYTICS` is drawn by CSS after the logo link, in the same type as the site title, and the divider is now a literal `|` before the title. No site needs to change; the part after the `|` is its `website.title`. The old divider was a border on `.navbar-logo ~ .navbar-title`, which never matched because Quarto puts the logo and title in separate links. On phones (480px and under) the word shrinks. Dashboard headers were not checked.
+
 **1.0.14** — The footer ridge keeps its shape on narrow screens.
 - **Ridge height follows the width.** The footer skyline mask was stretched to the full width at a fixed 120px height, so below about 1200px wide the peaks turned steeper (about 3x at 390px). The `::before` height is now `min(120px, 10vw)`, which keeps the 10:1 shape of the artwork; at desktop widths nothing changes.
 - **Above the icons.** The footer links and icons are stacked above the ridge (`z-index: 1`), and the footer's top margin is never shorter than the ridge, so the artwork stays above the icons and clear of the page content at any width. Fixes #13.
